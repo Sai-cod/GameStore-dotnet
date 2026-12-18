@@ -1,0 +1,9 @@
+EF core - lightweight object relation mappper for c#
+
+DbContext - class that acts as bridge between the server and dbms
+
+DbSet - method provided by DbContext to create classes of C# to actual tables in database
+
+Migration - migrating or updating changes from code base to database
+
+Scafolding - creating model classes from database to codebase
