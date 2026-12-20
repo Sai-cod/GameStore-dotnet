@@ -1,0 +1,28 @@
+EF core - lightweight object relation mappper for c#
+
+DbContext - class that acts as bridge between the server and dbms
+
+DbSet - method provided by DbContext to create classes of C# to actual tables in database
+
+Migration - migrating or updating changes from code base to database
+
+Scafolding - creating model classes from database to codebase
+
+STEPS FOR CREATING MIGRATIONS 
+1. create model
+2. create dbContext
+3. connection (configurations)
+then,  
+      |
+      v
+DOTNET EF COMMANDS: 
+
+1. //for creating migration - dotnet ef migrations add "name" 
+2. //adding to database - dotnet ef database update    
+
+
+
+
+
+
+INTIAL MIGRATE - dotnet ef migrations add initialCreate --output-dir "folder name" 
