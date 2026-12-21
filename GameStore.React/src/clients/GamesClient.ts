@@ -35,7 +35,7 @@ class GamesClient {
             releaseDate: game.releaseDate
         };
 
-        const response = await this.fetchWithHandling(`${this.baseUrl}/games`, {
+        const response = await this.fetchWithHandling(`${this.baseUrl}/postGame`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

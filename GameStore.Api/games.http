@@ -31,3 +31,14 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:5085/delete
+
+###
+GET http://localhost:5085/getGenres
+
+###
+POST http://localhost:5085/genre
+Content-Type: application/json
+
+{
+    "name": "Shooting"
+}

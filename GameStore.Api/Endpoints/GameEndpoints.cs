@@ -10,16 +10,6 @@ namespace GameStore.Api.Endpoints;
 
 public static class GameEndpoints
 {
-
-    static private readonly List<GameSummaryDto> games =
-    [
-        new(1, "Street Fighter", "Fighting", 19.99m, new DateOnly(1992, 7, 15)),
-        new(2, "MK4", "Fighting", 19.99m, new DateOnly(1992, 7, 15)),
-        new(3, "NFS MW", "Racing", 19.99m, new DateOnly(2005, 11, 15))
-    ];
-
-
-
     public static void MapGamesEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("/games");
@@ -126,6 +116,32 @@ public static class GameEndpoints
                            .Where(game => game.Id == id)
                            .ExecuteDeleteAsync();
             return Results.Ok();
+        });
+
+
+        //GET: Getting new Genres
+
+        app.MapGet("/getGenres", async (GameStoreContext dbContext) =>
+        {
+            List<GenreDetails> genres = await dbContext.Genres.Select(genre => new GenreDetails(
+                GenreId: genre.Id,
+                Name: genre.Name
+            )).ToListAsync();
+
+            return Results.Ok(genres);
+        });
+
+        // POST: Posting new Genres
+        app.MapPost("/genre", async (CreateGenreDto genreNewDto, GameStoreContext dbContext) =>
+        {
+            Genre genre = new()
+            {
+                Name = genreNewDto.name
+            };
+            await dbContext.Genres.AddAsync(genre);
+            await dbContext.SaveChangesAsync();
+
+            return Results.Created();
         });
 
     }
