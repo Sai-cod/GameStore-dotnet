@@ -1,16 +1,16 @@
 GET http://localhost:5085/games
 
 ###
-GET http://localhost:5085/games/2
+GET http://localhost:5085/games/1
 
 ###
 POST http://localhost:5085/postGame
 Content-Type: application/json
 
 {
-    "name": "",
-    "genre": "fighting",
-    "price": 40.33,
+    "name": "Super Mario Brothers",
+    "genreid": 3,
+    "price": 80,
     "releaseDate": "2020-10-20"
 }
 
@@ -19,14 +19,14 @@ PUT http://localhost:5085/updateGame/2
 Content-Type: application/json
 
 {
-    "name": "Valorant 2.0",
-    "genre": "Fighting",
-    "price": 500,
+    "name": "Super Mario Brothers",
+    "genreId": 3,
+    "price": 300,
     "releaseDate": "2020-10-20"
 }
 
 ###
-DELETE http://localhost:5085/delete/2
+DELETE http://localhost:5085/delete/6
 Content-Type: application/json
 
 ###
