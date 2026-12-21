@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "E:\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj": {}
+    "C:\\Xperate\\dotnet core practice\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj": {}
   },
   "projects": {
-    "E:\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj": {
+    "C:\\Xperate\\dotnet core practice\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj",
+        "projectUniqueName": "C:\\Xperate\\dotnet core practice\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj",
         "projectName": "GameStore.Api",
-        "projectPath": "E:\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj",
-        "packagesPath": "C:\\Users\\ekbot\\.nuget\\packages\\",
-        "outputPath": "E:\\GameStore-dotnet\\GameStore.Api\\obj\\",
+        "projectPath": "C:\\Xperate\\dotnet core practice\\GameStore-dotnet\\GameStore.Api\\GameStore.Api.csproj",
+        "packagesPath": "C:\\Users\\SairajEkbote\\.nuget\\packages\\",
+        "outputPath": "C:\\Xperate\\dotnet core practice\\GameStore-dotnet\\GameStore.Api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\ekbot\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\SairajEkbote\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"

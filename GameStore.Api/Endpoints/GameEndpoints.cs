@@ -1,6 +1,8 @@
 using System;
 using System.Runtime.InteropServices.Marshalling;
+using GameStore.Api.Data;
 using GameStore.Api.Dtos;
+using GameStore.Api.Models;
 using Microsoft.VisualBasic;
 
 namespace GameStore.Api.Endpoints;
@@ -36,23 +38,29 @@ public static class GameEndpoints
         .WithName("getGame");
 
         // POST: Create a new game
-        app.MapPost("/postGame", (createGameDto game) =>
+        app.MapPost("/postGame", (createGameDto newGame, GameStoreContext dbContext) =>
         {
-            var newGame = new GameDto(
-                games.Count + 1,
+
+            Game game = new()
+            {
+                Name = newGame.Name,
+                GenreId = newGame.GenreId,
+                Price = newGame.Price,
+                ReleaseDate = newGame.ReleaseDate
+            };
+
+            dbContext.Games.Add(game); // just tell the ef core to keep the track of the update
+            dbContext.SaveChanges(); // actually makes the changest to the database
+
+            GameDetailsDto gameDto = new GameDetailsDto(
+                game.Id,
                 game.Name,
-                game.Genre,
+                game.GenreId,
                 game.Price,
                 game.ReleaseDate
             );
 
-            games.Add(newGame);
-
-            return Results.CreatedAtRoute(
-                "getGame",
-                new { id = newGame.Id },
-                newGame
-            );
+            Results.CreatedAtRoute("getGame", new { id = gameDto.Id }, gameDto);
         });
 
 
